@@ -1,9 +1,17 @@
 import streamlit as st
 import pickle
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.feature_extraction.text import CountVectorizer
 
-# load saved files
+# load movie list
 movies = pickle.load(open('movie_list.pkl', 'rb'))
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+
+# rebuild vectorizer
+cv = CountVectorizer(max_features=5000, stop_words='english')
+vectors = cv.fit_transform(movies['tags']).toarray()
+
+# compute similarity
+similarity = cosine_similarity(vectors)
 
 st.title("Movie Recommendation System")
 
